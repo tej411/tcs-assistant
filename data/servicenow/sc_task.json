@@ -1,0 +1,232 @@
+{
+  "result": [
+    {
+      "sys_id": "039d909e3a7b51aeab8371e6a8d5fbe0",
+      "number": "SCTASK0010001",
+      "request_item": {
+        "value": "9d0f580c7ee75077b141c71352c32210",
+        "display_value": "RITM0010001"
+      },
+      "assignment_group": {
+        "value": "165811bdae455e0fac6b4dcb3f2fa8e4",
+        "display_value": "IT Hardware Fulfilment"
+      },
+      "assigned_to": {
+        "value": "cf1368a1c9345671abda9704336734fb",
+        "display_value": "Thijs Prins"
+      },
+      "state": "3",
+      "sys_created_on": "2026-02-09 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "3d0f1f6b8441537283a4dc18c94390f4",
+      "number": "SCTASK0010002",
+      "request_item": {
+        "value": "78054f9e77765f658cfa832501e3bcca",
+        "display_value": "RITM0010002"
+      },
+      "assignment_group": {
+        "value": "165811bdae455e0fac6b4dcb3f2fa8e4",
+        "display_value": "IT Hardware Fulfilment"
+      },
+      "assigned_to": {
+        "value": "cf1368a1c9345671abda9704336734fb",
+        "display_value": "Thijs Prins"
+      },
+      "state": "3",
+      "sys_created_on": "2023-08-24 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "dac84e6253275604829040e2b226ccad",
+      "number": "SCTASK0010005",
+      "request_item": {
+        "value": "349414ecb87d5b9cb294a0dd0a7c475c",
+        "display_value": "RITM0010005"
+      },
+      "assignment_group": {
+        "value": "165811bdae455e0fac6b4dcb3f2fa8e4",
+        "display_value": "IT Hardware Fulfilment"
+      },
+      "assigned_to": {
+        "value": "cf1368a1c9345671abda9704336734fb",
+        "display_value": "Thijs Prins"
+      },
+      "state": "2",
+      "sys_created_on": "2026-11-24 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "76b5b07f91b957b89f4686eb612ced55",
+      "number": "SCTASK0010007",
+      "request_item": {
+        "value": "7239729b2b2c5b908697e75958fbb575",
+        "display_value": "RITM0010007"
+      },
+      "assignment_group": {
+        "value": "ae1e0dbfa02251958bed2056325eced2",
+        "display_value": "Software Licensing"
+      },
+      "assigned_to": {
+        "value": "e0a4b49740275d0e952976ded01cbda5",
+        "display_value": "Ines Moreau"
+      },
+      "state": "3",
+      "sys_created_on": "2026-08-28 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "8814db3fb846574580997af545669a99",
+      "number": "SCTASK0010009",
+      "request_item": {
+        "value": "031c417a3b1757939298b7c6bca7894f",
+        "display_value": "RITM0010009"
+      },
+      "assignment_group": {
+        "value": "165811bdae455e0fac6b4dcb3f2fa8e4",
+        "display_value": "IT Hardware Fulfilment"
+      },
+      "assigned_to": {
+        "value": "cf1368a1c9345671abda9704336734fb",
+        "display_value": "Thijs Prins"
+      },
+      "state": "3",
+      "sys_created_on": "2024-06-19 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "bf7f2c3cb9af55fba084824c44b98bb1",
+      "number": "SCTASK0010010",
+      "request_item": {
+        "value": "3ae3aa555dcc56098805146bf0843e5c",
+        "display_value": "RITM0010010"
+      },
+      "assignment_group": {
+        "value": "165811bdae455e0fac6b4dcb3f2fa8e4",
+        "display_value": "IT Hardware Fulfilment"
+      },
+      "assigned_to": {
+        "value": "cf1368a1c9345671abda9704336734fb",
+        "display_value": "Thijs Prins"
+      },
+      "state": "3",
+      "sys_created_on": "2022-10-28 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "c6f75356ef4754e2ac55daf9f878d5b7",
+      "number": "SCTASK0010013",
+      "request_item": {
+        "value": "053f23f5d99a57559873f0891d7a4546",
+        "display_value": "RITM0010013"
+      },
+      "assignment_group": {
+        "value": "70489cef6e29546abcdeab6a4986df73",
+        "display_value": "Facilities"
+      },
+      "assigned_to": {
+        "value": "c1c17cefda5c5412943111c3d28d89b9",
+        "display_value": "Fleur Hoekstra"
+      },
+      "state": "2",
+      "sys_created_on": "2026-11-06 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "a53969e25a315bc29e2b69b347dc3441",
+      "number": "SCTASK0010015",
+      "request_item": {
+        "value": "31cbacc6fd475bc1a1493d42b807f339",
+        "display_value": "RITM0010015"
+      },
+      "assignment_group": {
+        "value": "165811bdae455e0fac6b4dcb3f2fa8e4",
+        "display_value": "IT Hardware Fulfilment"
+      },
+      "assigned_to": {
+        "value": "cf1368a1c9345671abda9704336734fb",
+        "display_value": "Thijs Prins"
+      },
+      "state": "3",
+      "sys_created_on": "2025-01-05 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "a8c52eb4bec95001994c1dfa54f189a8",
+      "number": "SCTASK0010016",
+      "request_item": {
+        "value": "8fe12ff20c565b088e3cf19b5cc49826",
+        "display_value": "RITM0010016"
+      },
+      "assignment_group": {
+        "value": "ae1e0dbfa02251958bed2056325eced2",
+        "display_value": "Software Licensing"
+      },
+      "assigned_to": {
+        "value": "e0a4b49740275d0e952976ded01cbda5",
+        "display_value": "Ines Moreau"
+      },
+      "state": "2",
+      "sys_created_on": "2026-11-26 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "7c6d9afa6e745f8d893adfb81290f26f",
+      "number": "SCTASK0010017",
+      "request_item": {
+        "value": "2aac8176d4db5f90a258513a4d8e3a38",
+        "display_value": "RITM0010017"
+      },
+      "assignment_group": {
+        "value": "165811bdae455e0fac6b4dcb3f2fa8e4",
+        "display_value": "IT Hardware Fulfilment"
+      },
+      "assigned_to": {
+        "value": "cf1368a1c9345671abda9704336734fb",
+        "display_value": "Thijs Prins"
+      },
+      "state": "3",
+      "sys_created_on": "2026-05-20 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "0b8befba14c75658ab5fe142b7ace8f8",
+      "number": "SCTASK0010019",
+      "request_item": {
+        "value": "942aed44259a5ac5ad29efa1f6abb96e",
+        "display_value": "RITM0010019"
+      },
+      "assignment_group": {
+        "value": "165811bdae455e0fac6b4dcb3f2fa8e4",
+        "display_value": "IT Hardware Fulfilment"
+      },
+      "assigned_to": {
+        "value": "cf1368a1c9345671abda9704336734fb",
+        "display_value": "Thijs Prins"
+      },
+      "state": "3",
+      "sys_created_on": "2023-10-13 12:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "31a49064979b53c4abe8b4ea10885433",
+      "number": "SCTASK0010020",
+      "request_item": {
+        "value": "1582d8e11e125c20bd879d3edaaf587d",
+        "display_value": "RITM0010020"
+      },
+      "assignment_group": {
+        "value": "ae1e0dbfa02251958bed2056325eced2",
+        "display_value": "Software Licensing"
+      },
+      "assigned_to": {
+        "value": "e0a4b49740275d0e952976ded01cbda5",
+        "display_value": "Ines Moreau"
+      },
+      "state": "3",
+      "sys_created_on": "2026-11-11 12:00:00",
+      "u_synthetic": "true"
+    }
+  ]
+}

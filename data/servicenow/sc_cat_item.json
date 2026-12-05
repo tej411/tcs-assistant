@@ -1,0 +1,352 @@
+{
+  "result": [
+    {
+      "sys_id": "387b04311cfc587e951babc0cde35255",
+      "name": "Second Monitor",
+      "short_description": "An additional external monitor for office or home-office use.",
+      "category": {
+        "value": "f0e4779b8af15085aa4ec0c5bfc95c3a",
+        "display_value": "Hardware"
+      },
+      "u_policy_category": "hardware",
+      "u_refresh_months": "36",
+      "u_keywords": "monitor,screen,display,second screen,extra screen",
+      "u_duplicate_variables": "",
+      "active": "true",
+      "variables": [
+        {
+          "name": "monitor_size",
+          "question": "Which size do you need: 24 inch or 27 inch?",
+          "type": "choice",
+          "choices": [
+            "24 inch",
+            "27 inch"
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "delivery_location",
+          "question": "Should it go to the office or your home office?",
+          "type": "choice",
+          "choices": [
+            "Office",
+            "Home office"
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "business_justification",
+          "question": "Briefly, why do you need it?",
+          "type": "string",
+          "mandatory": true
+        },
+        {
+          "name": "ai_eligibility",
+          "question": "AI eligibility decision",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_confidence",
+          "question": "AI confidence",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_policy_ref",
+          "question": "AI policy reference(s)",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_decision_id",
+          "question": "AI decision id",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        }
+      ],
+      "u_synthetic": "true",
+      "u_key": "monitor"
+    },
+    {
+      "sys_id": "e4a670ad8096509eb7024ac6809adb73",
+      "name": "Standard Laptop",
+      "short_description": "Standard company laptop (new hire or replacement).",
+      "category": {
+        "value": "f0e4779b8af15085aa4ec0c5bfc95c3a",
+        "display_value": "Hardware"
+      },
+      "u_policy_category": "hardware",
+      "u_refresh_months": "36",
+      "u_keywords": "laptop,notebook,computer,macbook,pc",
+      "u_duplicate_variables": "",
+      "active": "true",
+      "variables": [
+        {
+          "name": "operating_system",
+          "question": "Windows or macOS?",
+          "type": "choice",
+          "choices": [
+            "Windows",
+            "macOS"
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "request_reason",
+          "question": "Is this for a new hire, replacing an old or slow laptop, or replacing a broken one?",
+          "type": "choice",
+          "choices": [
+            "New hire",
+            "Replacement - old or slow",
+            "Replacement - broken"
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "business_justification",
+          "question": "Any extra context?",
+          "type": "string",
+          "mandatory": false
+        },
+        {
+          "name": "ai_eligibility",
+          "question": "AI eligibility decision",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_confidence",
+          "question": "AI confidence",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_policy_ref",
+          "question": "AI policy reference(s)",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_decision_id",
+          "question": "AI decision id",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        }
+      ],
+      "u_synthetic": "true",
+      "u_key": "laptop"
+    },
+    {
+      "sys_id": "1c02a6b24ad6577ba331ab280fc951d4",
+      "name": "Microsoft Visio Licence",
+      "short_description": "Licence for Microsoft Visio (diagramming).",
+      "category": {
+        "value": "9eac1f2587b85efc9f43f59a102e4e9d",
+        "display_value": "Software"
+      },
+      "u_policy_category": "software",
+      "u_refresh_months": "12",
+      "u_keywords": "visio,diagram,diagramming,flowchart,licence,license,software",
+      "u_duplicate_variables": "",
+      "active": "true",
+      "variables": [
+        {
+          "name": "edition",
+          "question": "Standard or Professional edition?",
+          "type": "choice",
+          "choices": [
+            "Standard",
+            "Professional"
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "business_justification",
+          "question": "What will you use it for?",
+          "type": "string",
+          "mandatory": true
+        },
+        {
+          "name": "ai_eligibility",
+          "question": "AI eligibility decision",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_confidence",
+          "question": "AI confidence",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_policy_ref",
+          "question": "AI policy reference(s)",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_decision_id",
+          "question": "AI decision id",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        }
+      ],
+      "u_synthetic": "true",
+      "u_key": "visio"
+    },
+    {
+      "sys_id": "a46d3059bdf4541989b7c855bf41daab",
+      "name": "Application Access",
+      "short_description": "Access to an internal business application.",
+      "category": {
+        "value": "a57f30a39fd154b692277a867d8cbb4a",
+        "display_value": "Access"
+      },
+      "u_policy_category": "access",
+      "u_refresh_months": "0",
+      "u_keywords": "access,permission,login,account,application,app,software,jira,salesforce,sap,power bi",
+      "u_duplicate_variables": "application",
+      "active": "true",
+      "variables": [
+        {
+          "name": "application",
+          "question": "Which application: Jira, Salesforce, SAP Finance or Power BI?",
+          "type": "choice",
+          "choices": [
+            "Jira",
+            "Salesforce",
+            "SAP Finance",
+            "Power BI"
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "access_level",
+          "question": "Which access level: Read, Write or Admin?",
+          "type": "choice",
+          "choices": [
+            "Read",
+            "Write",
+            "Admin"
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "business_justification",
+          "question": "Why do you need this access?",
+          "type": "string",
+          "mandatory": true
+        },
+        {
+          "name": "ai_eligibility",
+          "question": "AI eligibility decision",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_confidence",
+          "question": "AI confidence",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_policy_ref",
+          "question": "AI policy reference(s)",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_decision_id",
+          "question": "AI decision id",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        }
+      ],
+      "u_synthetic": "true",
+      "u_key": "app_access"
+    },
+    {
+      "sys_id": "97d10e773d8f59549f4d6f33045698ca",
+      "name": "Ergonomic Chair",
+      "short_description": "Ergonomic office chair.",
+      "category": {
+        "value": "4fe3c35122605eacafd0ba28dbd50957",
+        "display_value": "Facilities"
+      },
+      "u_policy_category": "facilities",
+      "u_refresh_months": "60",
+      "u_keywords": "chair,seat,ergonomic,back pain",
+      "u_duplicate_variables": "",
+      "active": "true",
+      "variables": [
+        {
+          "name": "chair_type",
+          "question": "Standard ergonomic chair or kneeling chair?",
+          "type": "choice",
+          "choices": [
+            "Standard ergonomic",
+            "Kneeling chair"
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "delivery_location",
+          "question": "Office or home office?",
+          "type": "choice",
+          "choices": [
+            "Office",
+            "Home office"
+          ],
+          "mandatory": true
+        },
+        {
+          "name": "ai_eligibility",
+          "question": "AI eligibility decision",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_confidence",
+          "question": "AI confidence",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_policy_ref",
+          "question": "AI policy reference(s)",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        },
+        {
+          "name": "ai_decision_id",
+          "question": "AI decision id",
+          "type": "string",
+          "mandatory": false,
+          "system": true
+        }
+      ],
+      "u_synthetic": "true",
+      "u_key": "chair"
+    }
+  ]
+}

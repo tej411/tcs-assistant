@@ -1,0 +1,204 @@
+{
+  "result": [
+    {
+      "sys_id": "7424d777c57559b7b9e6795c20ce62be",
+      "number": "REQ0010001",
+      "requested_for": {
+        "value": "ac2a6b76bccf51a8b46e9c3b92b8ef32",
+        "display_value": "Julia de Groot"
+      },
+      "opened_at": "2026-02-08 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "c38d41e47eaa56e48e84bb60f0911470",
+      "number": "REQ0010002",
+      "requested_for": {
+        "value": "a7093fde96565deab489921d3c877d92",
+        "display_value": "Emma Jansen"
+      },
+      "opened_at": "2023-08-23 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "e4d5277ddb175c3aa8dff672a46e9d1d",
+      "number": "REQ0010003",
+      "requested_for": {
+        "value": "4914bd87384556709fc45f85f1c9f592",
+        "display_value": "Milan Peters"
+      },
+      "opened_at": "2026-12-02 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "4eb6f4a1a5415997bda9e44c3d75a0bb",
+      "number": "REQ0010004",
+      "requested_for": {
+        "value": "57bf4d8d31c954b58fc907f9e167ca82",
+        "display_value": "Sara Hendriks"
+      },
+      "opened_at": "2026-11-30 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "1d3e71707d3958a59b6a116487904016",
+      "number": "REQ0010005",
+      "requested_for": {
+        "value": "9ae504edfd255c78b94cd60796b455d3",
+        "display_value": "Jesse Dekker"
+      },
+      "opened_at": "2026-11-23 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "6fc736024dc654809a46607c8eb97697",
+      "number": "REQ0010006",
+      "requested_for": {
+        "value": "76c2d6e5ecea52e4b27f61e8280971bf",
+        "display_value": "Noah Bakker"
+      },
+      "opened_at": "2026-10-26 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "464a2dfa76b35613a45793c54dcd9b33",
+      "number": "REQ0010007",
+      "requested_for": {
+        "value": "e2b103d614025c78bc2f65994e539b3d",
+        "display_value": "Yara Bos"
+      },
+      "opened_at": "2026-08-27 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "0e0233a1a054535a825152fcc245a638",
+      "number": "REQ0010008",
+      "requested_for": {
+        "value": "647d954bf711540bbcc5c99e55f9de7d",
+        "display_value": "Nina Koster"
+      },
+      "opened_at": "2026-11-15 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "ebdf5973ea9f5dccb8ae674b0b093019",
+      "number": "REQ0010009",
+      "requested_for": {
+        "value": "30fe8fdb0e9f508bb9163027214c499f",
+        "display_value": "Zoe Kramer"
+      },
+      "opened_at": "2024-06-18 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "77900820909f596ca5617b60c542e9ae",
+      "number": "REQ0010010",
+      "requested_for": {
+        "value": "cf1368a1c9345671abda9704336734fb",
+        "display_value": "Thijs Prins"
+      },
+      "opened_at": "2022-10-27 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "7bcb5fd10fdc5e4bab6460ac520957fd",
+      "number": "REQ0010011",
+      "requested_for": {
+        "value": "9d3cce2083e35db4841ffb17a6a08fb4",
+        "display_value": "Bram Willems"
+      },
+      "opened_at": "2026-11-27 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "b18a518a75b45fcf96741b9f1cea53db",
+      "number": "REQ0010012",
+      "requested_for": {
+        "value": "984f484a5e5f5eb6bd0ae57717324c51",
+        "display_value": "Lotte Vos"
+      },
+      "opened_at": "2026-10-06 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "c1f0ec6542c8508c8b33c4b66c6a1170",
+      "number": "REQ0010013",
+      "requested_for": {
+        "value": "c1c17cefda5c5412943111c3d28d89b9",
+        "display_value": "Fleur Hoekstra"
+      },
+      "opened_at": "2026-11-05 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "74e938f6b81e5c519ebe74f7981c369d",
+      "number": "REQ0010014",
+      "requested_for": {
+        "value": "3af52cbf628c50a28f94785adbdde80c",
+        "display_value": "Ahmed El Amrani"
+      },
+      "opened_at": "2026-12-03 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "109c779377b054aeb6fe06a1582e707b",
+      "number": "REQ0010015",
+      "requested_for": {
+        "value": "d8d1085d15d65114a90caba06162addb",
+        "display_value": "Sem Mulder"
+      },
+      "opened_at": "2025-01-04 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "7084f52508385044a0cfbb8ba1b8a06f",
+      "number": "REQ0010016",
+      "requested_for": {
+        "value": "0c22619390845c43842b3537fe0b3836",
+        "display_value": "Priya Raman"
+      },
+      "opened_at": "2026-11-25 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "a0d1f657de07574da6ac6e6568224da0",
+      "number": "REQ0010017",
+      "requested_for": {
+        "value": "76b617c03903558a9d22c3bfbbaa6542",
+        "display_value": "Lars Bosman"
+      },
+      "opened_at": "2026-05-19 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "cd3ba1706db65c63aa7d73cfb1111e03",
+      "number": "REQ0010018",
+      "requested_for": {
+        "value": "0fa8dfacdb0d55d88c5c1ababfbdba3a",
+        "display_value": "Tess Smit"
+      },
+      "opened_at": "2026-11-20 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "48e686f7ed9654eca0dd9c804528a019",
+      "number": "REQ0010019",
+      "requested_for": {
+        "value": "8e35aa2da44657b1aea88b2726f34285",
+        "display_value": "Eva Smits"
+      },
+      "opened_at": "2023-10-12 09:00:00",
+      "u_synthetic": "true"
+    },
+    {
+      "sys_id": "cd0629393b9350bfba5ab82cb0050cb3",
+      "number": "REQ0010020",
+      "requested_for": {
+        "value": "a7093fde96565deab489921d3c877d92",
+        "display_value": "Emma Jansen"
+      },
+      "opened_at": "2026-11-10 09:00:00",
+      "u_synthetic": "true"
+    }
+  ]
+}

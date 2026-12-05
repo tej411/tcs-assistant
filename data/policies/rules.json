@@ -1,0 +1,34 @@
+{
+  "_comment": "Machine-checkable conditions for policy sections. Each rule cites the section it encodes. effect: allow | approval | review. Conditions: min_grade, max_grade (number), department / not_department / location (lists), var:<variable> (allowed values). Rules for superseded policy versions are ignored at load time.",
+  "rules": [
+    {"ref": "POL-HW-001 v2 s2", "item": "monitor", "effect": "allow", "when": {"min_grade": 3},
+     "reason": "Grade C3 or above is eligible for one additional monitor."},
+    {"ref": "POL-HW-001 v2 s4", "item": "monitor", "effect": "approval", "when": {"max_grade": 2},
+     "reason": "Below grade C3 a monitor requires line-manager approval."},
+    {"ref": "POL-GEN-002 v1 s3", "item": "monitor", "effect": "allow", "when": {"location": ["Remote"], "min_grade": 2, "var:delivery_location": ["Home office"]},
+     "reason": "Remote employees at C2 or above may receive a home-office monitor."},
+
+    {"ref": "POL-HW-002 v1 s2", "item": "laptop", "effect": "allow", "when": {"var:request_reason": ["Replacement - old or slow"]},
+     "reason": "Standard refresh: replacement allowed after 36 months (refresh cycle checked in code)."},
+    {"ref": "POL-HW-002 v1 s3", "item": "laptop", "effect": "review", "when": {"var:request_reason": ["Replacement - broken"]},
+     "reason": "Broken laptops need IT Hardware review before replacement."},
+    {"ref": "POL-HW-002 v1 s4", "item": "laptop", "effect": "approval", "when": {"var:request_reason": ["New hire"]},
+     "reason": "New-hire laptops are requested by the hiring manager."},
+
+    {"ref": "POL-SW-001 v1 s2", "item": "visio", "effect": "allow", "when": {"department": ["IT", "Engineering", "Operations"], "var:edition": ["Standard"]},
+     "reason": "Visio Standard is approved for IT, Engineering and Operations."},
+    {"ref": "POL-SW-001 v1 s3", "item": "visio", "effect": "approval", "when": {"not_department": ["IT", "Engineering", "Operations"]},
+     "reason": "Other departments need line-manager approval for Visio."},
+    {"ref": "POL-SW-001 v1 s4", "item": "visio", "effect": "approval", "when": {"var:edition": ["Professional"]},
+     "reason": "Visio Professional always requires line-manager approval."},
+
+    {"ref": "POL-AC-001 v1 s2", "item": "app_access", "effect": "allow", "when": {"var:access_level": ["Read"]},
+     "reason": "Read access is granted to any active employee."},
+    {"ref": "POL-AC-001 v1 s3", "item": "app_access", "effect": "review", "when": {"var:access_level": ["Write"]},
+     "reason": "Write access needs a demonstrated business need (human review)."},
+    {"ref": "POL-AC-001 v1 s4", "item": "app_access", "effect": "approval", "when": {"var:access_level": ["Admin"]},
+     "reason": "Admin access always requires application-owner approval."},
+    {"ref": "POL-AC-002 v1 s2", "item": "app_access", "effect": "approval", "when": {"var:application": ["SAP Finance"], "not_department": ["Finance"]},
+     "reason": "SAP Finance access is restricted to the Finance department."}
+  ]
+}

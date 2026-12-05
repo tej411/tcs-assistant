@@ -1,0 +1,23 @@
+[
+  {
+    "scope": "overall",
+    "user": null,
+    "period": "daily",
+    "metric": "cost",
+    "threshold": 0.5
+  },
+  {
+    "scope": "user",
+    "user": null,
+    "period": "daily",
+    "metric": "tokens",
+    "threshold": 20000
+  },
+  {
+    "scope": "user",
+    "user": null,
+    "period": "monthly",
+    "metric": "cost",
+    "threshold": 0.4
+  }
+]

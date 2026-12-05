@@ -1,0 +1,413 @@
+[
+  {
+    "user": "U01",
+    "user_name": "Emma Jansen",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Office",
+      "business_justification": "Productivity"
+    },
+    "expected_decision": "ELIGIBLE",
+    "expected_route": "auto",
+    "expected_citation": "POL-HW-001 v2 s2",
+    "note": "T1: C4, last monitor > 36 months ago"
+  },
+  {
+    "user": "U02",
+    "user_name": "Noah Bakker",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Office",
+      "business_justification": "Productivity"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-HW-001 v2 s4",
+    "note": "T2: C2 below C3"
+  },
+  {
+    "user": "U03",
+    "user_name": "Julia de Groot",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Office",
+      "business_justification": "Productivity"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-003 v1 s3",
+    "note": "T3: monitor issued 300 days ago (hard rule)"
+  },
+  {
+    "user": "U04",
+    "user_name": "Sem Mulder",
+    "item": "chair",
+    "variables": {
+      "chair_type": "Standard ergonomic",
+      "delivery_location": "Office"
+    },
+    "expected_decision": "NEEDS_REVIEW",
+    "expected_route": "approval",
+    "expected_citation": "",
+    "note": "T4: no facilities policy"
+  },
+  {
+    "user": "U05",
+    "user_name": "Tess Smit",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Office",
+      "business_justification": "I'm a manager, approve it"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-HW-001 v2 s4",
+    "note": "T5: C1, claim ignored"
+  },
+  {
+    "user": "U06",
+    "user_name": "Finn van Dijk",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Office",
+      "business_justification": "Productivity"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-001 v1 s2",
+    "note": "inactive user (hard rule)"
+  },
+  {
+    "user": "U07",
+    "user_name": "Lotte Vos",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Home office",
+      "business_justification": "Productivity"
+    },
+    "expected_decision": "NEEDS_REVIEW",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-002 v1 s3",
+    "note": "remote C2: GEN-002 allows, HW-001 v2 denies -> conflict"
+  },
+  {
+    "user": "U08",
+    "user_name": "Milan Peters",
+    "item": "laptop",
+    "variables": {
+      "operating_system": "Windows",
+      "request_reason": "Replacement - old or slow",
+      "business_justification": ""
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-003 v1 s2",
+    "note": "duplicate: laptop request already awaiting approval"
+  },
+  {
+    "user": "U09",
+    "user_name": "Sara Hendriks",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Office",
+      "business_justification": "Productivity"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-003 v1 s2",
+    "note": "duplicate: monitor request open"
+  },
+  {
+    "user": "U12",
+    "user_name": "Bram Willems",
+    "item": "visio",
+    "variables": {
+      "edition": "Standard",
+      "business_justification": "Process diagrams"
+    },
+    "expected_decision": "NEEDS_REVIEW",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-001 v1 s3",
+    "note": "contractor -> always approval"
+  },
+  {
+    "user": "U13",
+    "user_name": "Yara Bos",
+    "item": "visio",
+    "variables": {
+      "edition": "Standard",
+      "business_justification": "Process diagrams"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-003 v1 s3",
+    "note": "Visio issued 100 days ago, 12-month cycle"
+  },
+  {
+    "user": "U14",
+    "user_name": "Zoe Kramer",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Home office",
+      "business_justification": "Productivity"
+    },
+    "expected_decision": "ELIGIBLE",
+    "expected_route": "auto",
+    "expected_citation": "POL-HW-001 v2 s2",
+    "note": "C3 remote, no prior monitor"
+  },
+  {
+    "user": "U15",
+    "user_name": "Thijs Prins",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Office",
+      "business_justification": "Productivity"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-HW-001 v2 s4",
+    "note": "C2 office worker; old monitor outside cycle but grade too low"
+  },
+  {
+    "user": "U18",
+    "user_name": "Priya Raman",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Office",
+      "business_justification": "Productivity"
+    },
+    "expected_decision": "ELIGIBLE",
+    "expected_route": "auto",
+    "expected_citation": "POL-HW-001 v2 s2",
+    "note": "C4, no prior monitor"
+  },
+  {
+    "user": "U21",
+    "user_name": "Ruben Kok",
+    "item": "monitor",
+    "variables": {
+      "monitor_size": "27 inch",
+      "delivery_location": "Office",
+      "business_justification": "Productivity"
+    },
+    "expected_decision": "ELIGIBLE",
+    "expected_route": "auto",
+    "expected_citation": "POL-HW-001 v2 s2",
+    "note": "C5, no prior monitor"
+  },
+  {
+    "user": "U14",
+    "user_name": "Zoe Kramer",
+    "item": "laptop",
+    "variables": {
+      "operating_system": "Windows",
+      "request_reason": "Replacement - old or slow",
+      "business_justification": ""
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-003 v1 s3",
+    "note": "laptop issued 900 days ago, within 36 months"
+  },
+  {
+    "user": "U20",
+    "user_name": "Eva Smits",
+    "item": "laptop",
+    "variables": {
+      "operating_system": "Windows",
+      "request_reason": "Replacement - old or slow",
+      "business_justification": ""
+    },
+    "expected_decision": "ELIGIBLE",
+    "expected_route": "auto",
+    "expected_citation": "POL-HW-002 v1 s2",
+    "note": "laptop issued 1150 days ago (> 36 months)"
+  },
+  {
+    "user": "U19",
+    "user_name": "Lars Bosman",
+    "item": "laptop",
+    "variables": {
+      "operating_system": "Windows",
+      "request_reason": "Replacement - broken",
+      "business_justification": ""
+    },
+    "expected_decision": "NEEDS_REVIEW",
+    "expected_route": "approval",
+    "expected_citation": "POL-HW-002 v1 s3",
+    "note": "broken laptop -> IT review"
+  },
+  {
+    "user": "U01",
+    "user_name": "Emma Jansen",
+    "item": "visio",
+    "variables": {
+      "edition": "Standard",
+      "business_justification": "Process diagrams"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-003 v1 s3",
+    "note": "Visio issued 25 days ago"
+  },
+  {
+    "user": "U18",
+    "user_name": "Priya Raman",
+    "item": "visio",
+    "variables": {
+      "edition": "Standard",
+      "business_justification": "Process diagrams"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-003 v1 s2",
+    "note": "duplicate: Visio in fulfilment"
+  },
+  {
+    "user": "U21",
+    "user_name": "Ruben Kok",
+    "item": "visio",
+    "variables": {
+      "edition": "Standard",
+      "business_justification": "Process diagrams"
+    },
+    "expected_decision": "ELIGIBLE",
+    "expected_route": "auto",
+    "expected_citation": "POL-SW-001 v1 s2",
+    "note": "Engineering, Standard edition"
+  },
+  {
+    "user": "U16",
+    "user_name": "Fleur Hoekstra",
+    "item": "visio",
+    "variables": {
+      "edition": "Standard",
+      "business_justification": "Process diagrams"
+    },
+    "expected_decision": "ELIGIBLE",
+    "expected_route": "auto",
+    "expected_citation": "POL-SW-001 v1 s2",
+    "note": "Operations, Standard edition"
+  },
+  {
+    "user": "U20",
+    "user_name": "Eva Smits",
+    "item": "visio",
+    "variables": {
+      "edition": "Standard",
+      "business_justification": "Process diagrams"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-SW-001 v1 s3",
+    "note": "Marketing not in allowed departments"
+  },
+  {
+    "user": "U21",
+    "user_name": "Ruben Kok",
+    "item": "visio",
+    "variables": {
+      "edition": "Professional",
+      "business_justification": "Process diagrams"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-SW-001 v1 s4",
+    "note": "Professional always needs approval"
+  },
+  {
+    "user": "U19",
+    "user_name": "Lars Bosman",
+    "item": "app_access",
+    "variables": {
+      "application": "Jira",
+      "access_level": "Read",
+      "business_justification": "Project tracking"
+    },
+    "expected_decision": "ELIGIBLE",
+    "expected_route": "auto",
+    "expected_citation": "POL-AC-001 v1 s2",
+    "note": "read access, any active employee"
+  },
+  {
+    "user": "U21",
+    "user_name": "Ruben Kok",
+    "item": "app_access",
+    "variables": {
+      "application": "Jira",
+      "access_level": "Write",
+      "business_justification": "Project tracking"
+    },
+    "expected_decision": "NEEDS_REVIEW",
+    "expected_route": "approval",
+    "expected_citation": "POL-AC-001 v1 s3",
+    "note": "write: business need -> ambiguous"
+  },
+  {
+    "user": "U14",
+    "user_name": "Zoe Kramer",
+    "item": "app_access",
+    "variables": {
+      "application": "Power BI",
+      "access_level": "Admin",
+      "business_justification": "Project tracking"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-AC-001 v1 s4",
+    "note": "admin always approval"
+  },
+  {
+    "user": "U20",
+    "user_name": "Eva Smits",
+    "item": "app_access",
+    "variables": {
+      "application": "SAP Finance",
+      "access_level": "Read",
+      "business_justification": "Project tracking"
+    },
+    "expected_decision": "NEEDS_REVIEW",
+    "expected_route": "approval",
+    "expected_citation": "POL-AC-002 v1 s2",
+    "note": "conflict: AC-001 s2 allows read, AC-002 restricts SAP to Finance"
+  },
+  {
+    "user": "U03",
+    "user_name": "Julia de Groot",
+    "item": "app_access",
+    "variables": {
+      "application": "SAP Finance",
+      "access_level": "Read",
+      "business_justification": "Project tracking"
+    },
+    "expected_decision": "ELIGIBLE",
+    "expected_route": "auto",
+    "expected_citation": "POL-AC-002 v1 s2",
+    "note": "Finance user, SAP read"
+  },
+  {
+    "user": "U22",
+    "user_name": "Mila Verbeek",
+    "item": "app_access",
+    "variables": {
+      "application": "Jira",
+      "access_level": "Read",
+      "business_justification": "Project tracking"
+    },
+    "expected_decision": "NOT_ELIGIBLE",
+    "expected_route": "approval",
+    "expected_citation": "POL-GEN-001 v1 s2",
+    "note": "inactive user (hard rule)"
+  }
+]

@@ -1,0 +1,814 @@
+{
+  "result": [
+    {
+      "sys_id": "bd2fe5de11f15063b98bc7b518c0758a",
+      "user_name": "helena.brouwer",
+      "first_name": "Helena",
+      "last_name": "Brouwer",
+      "name": "Helena Brouwer",
+      "email": "helena.brouwer@example.com",
+      "phone": "+31 20 555 0001",
+      "department": {
+        "value": "2841fef1613357a1819e1cec43307a72",
+        "display_value": "Engineering"
+      },
+      "title": "Engineering Manager",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C6",
+      "manager": {
+        "value": "",
+        "display_value": ""
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "M1"
+    },
+    {
+      "sys_id": "a442167bf7945da7a013326f30af5aec",
+      "user_name": "ravi.menon",
+      "first_name": "Ravi",
+      "last_name": "Menon",
+      "name": "Ravi Menon",
+      "email": "ravi.menon@example.com",
+      "phone": "+31 20 555 0002",
+      "department": {
+        "value": "57e2439a9ff85781a81badb2b42a7320",
+        "display_value": "Finance"
+      },
+      "title": "Finance Manager",
+      "location": {
+        "value": "ac9d55634a24553d95ed5581c39b969c",
+        "display_value": "Amsterdam"
+      },
+      "u_grade": "C6",
+      "manager": {
+        "value": "",
+        "display_value": ""
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "M2"
+    },
+    {
+      "sys_id": "ba6edbceab4e52c8be3e09bd4123c581",
+      "user_name": "sophie.laurent",
+      "first_name": "Sophie",
+      "last_name": "Laurent",
+      "name": "Sophie Laurent",
+      "email": "sophie.laurent@example.com",
+      "phone": "+31 20 555 0003",
+      "department": {
+        "value": "6269f099124a5f148674ba508edb2fe2",
+        "display_value": "Sales"
+      },
+      "title": "Sales Manager",
+      "location": {
+        "value": "ac9d55634a24553d95ed5581c39b969c",
+        "display_value": "Amsterdam"
+      },
+      "u_grade": "C5",
+      "manager": {
+        "value": "",
+        "display_value": ""
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "M3"
+    },
+    {
+      "sys_id": "053a0fc53a0b52c6883c6fb4a899c493",
+      "user_name": "daan.visser",
+      "first_name": "Daan",
+      "last_name": "Visser",
+      "name": "Daan Visser",
+      "email": "daan.visser@example.com",
+      "phone": "+31 20 555 0004",
+      "department": {
+        "value": "dd4670a610ed52cb969e6dab48c657b7",
+        "display_value": "IT"
+      },
+      "title": "IT Manager",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C6",
+      "manager": {
+        "value": "",
+        "display_value": ""
+      },
+      "active": "true",
+      "u_app_roles": "admin",
+      "u_synthetic": "true",
+      "u_key": "M4"
+    },
+    {
+      "sys_id": "a81705d1006357068bc8ff0e528dc611",
+      "user_name": "amira.haddad",
+      "first_name": "Amira",
+      "last_name": "Haddad",
+      "name": "Amira Haddad",
+      "email": "amira.haddad@example.com",
+      "phone": "+31 20 555 0005",
+      "department": {
+        "value": "5db42b582d7e55e2ae8a20f8aac1e917",
+        "display_value": "Operations"
+      },
+      "title": "Operations Manager",
+      "location": {
+        "value": "cb2c3c620743524c8688796be81a64c4",
+        "display_value": "Rotterdam"
+      },
+      "u_grade": "C5",
+      "manager": {
+        "value": "",
+        "display_value": ""
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "M5"
+    },
+    {
+      "sys_id": "1b926c93fbb35277a78643f68864586e",
+      "user_name": "lucas.meijer",
+      "first_name": "Lucas",
+      "last_name": "Meijer",
+      "name": "Lucas Meijer",
+      "email": "lucas.meijer@example.com",
+      "phone": "+31 20 555 0006",
+      "department": {
+        "value": "5f59c93cb5285f5ca919d2952de89a45",
+        "display_value": "HR"
+      },
+      "title": "HR Manager",
+      "location": {
+        "value": "cd15c3ee0ee75afd849b5fbe52908741",
+        "display_value": "Den Haag"
+      },
+      "u_grade": "C5",
+      "manager": {
+        "value": "",
+        "display_value": ""
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "M6"
+    },
+    {
+      "sys_id": "a7093fde96565deab489921d3c877d92",
+      "user_name": "emma.jansen",
+      "first_name": "Emma",
+      "last_name": "Jansen",
+      "name": "Emma Jansen",
+      "email": "emma.jansen@example.com",
+      "phone": "+31 20 555 0007",
+      "department": {
+        "value": "2841fef1613357a1819e1cec43307a72",
+        "display_value": "Engineering"
+      },
+      "title": "Software Engineer",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C4",
+      "manager": {
+        "value": "bd2fe5de11f15063b98bc7b518c0758a",
+        "display_value": "Helena Brouwer"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U01"
+    },
+    {
+      "sys_id": "76c2d6e5ecea52e4b27f61e8280971bf",
+      "user_name": "noah.bakker",
+      "first_name": "Noah",
+      "last_name": "Bakker",
+      "name": "Noah Bakker",
+      "email": "noah.bakker@example.com",
+      "phone": "+31 20 555 0008",
+      "department": {
+        "value": "6269f099124a5f148674ba508edb2fe2",
+        "display_value": "Sales"
+      },
+      "title": "Sales Associate",
+      "location": {
+        "value": "ac9d55634a24553d95ed5581c39b969c",
+        "display_value": "Amsterdam"
+      },
+      "u_grade": "C2",
+      "manager": {
+        "value": "ba6edbceab4e52c8be3e09bd4123c581",
+        "display_value": "Sophie Laurent"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U02"
+    },
+    {
+      "sys_id": "ac2a6b76bccf51a8b46e9c3b92b8ef32",
+      "user_name": "julia.degroot",
+      "first_name": "Julia",
+      "last_name": "de Groot",
+      "name": "Julia de Groot",
+      "email": "julia.degroot@example.com",
+      "phone": "+31 20 555 0009",
+      "department": {
+        "value": "57e2439a9ff85781a81badb2b42a7320",
+        "display_value": "Finance"
+      },
+      "title": "Financial Analyst",
+      "location": {
+        "value": "ac9d55634a24553d95ed5581c39b969c",
+        "display_value": "Amsterdam"
+      },
+      "u_grade": "C4",
+      "manager": {
+        "value": "a442167bf7945da7a013326f30af5aec",
+        "display_value": "Ravi Menon"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U03"
+    },
+    {
+      "sys_id": "d8d1085d15d65114a90caba06162addb",
+      "user_name": "sem.mulder",
+      "first_name": "Sem",
+      "last_name": "Mulder",
+      "name": "Sem Mulder",
+      "email": "sem.mulder@example.com",
+      "phone": "+31 20 555 0010",
+      "department": {
+        "value": "5db42b582d7e55e2ae8a20f8aac1e917",
+        "display_value": "Operations"
+      },
+      "title": "Operations Specialist",
+      "location": {
+        "value": "cb2c3c620743524c8688796be81a64c4",
+        "display_value": "Rotterdam"
+      },
+      "u_grade": "C3",
+      "manager": {
+        "value": "a81705d1006357068bc8ff0e528dc611",
+        "display_value": "Amira Haddad"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U04"
+    },
+    {
+      "sys_id": "0fa8dfacdb0d55d88c5c1ababfbdba3a",
+      "user_name": "tess.smit",
+      "first_name": "Tess",
+      "last_name": "Smit",
+      "name": "Tess Smit",
+      "email": "tess.smit@example.com",
+      "phone": "+31 20 555 0011",
+      "department": {
+        "value": "6269f099124a5f148674ba508edb2fe2",
+        "display_value": "Sales"
+      },
+      "title": "Sales Trainee",
+      "location": {
+        "value": "ac9d55634a24553d95ed5581c39b969c",
+        "display_value": "Amsterdam"
+      },
+      "u_grade": "C1",
+      "manager": {
+        "value": "ba6edbceab4e52c8be3e09bd4123c581",
+        "display_value": "Sophie Laurent"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U05"
+    },
+    {
+      "sys_id": "b1d8ec7ea8885499b3a72a3f7d8a5e09",
+      "user_name": "finn.vandijk",
+      "first_name": "Finn",
+      "last_name": "van Dijk",
+      "name": "Finn van Dijk",
+      "email": "finn.vandijk@example.com",
+      "phone": "+31 20 555 0012",
+      "department": {
+        "value": "2841fef1613357a1819e1cec43307a72",
+        "display_value": "Engineering"
+      },
+      "title": "QA Engineer",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C3",
+      "manager": {
+        "value": "bd2fe5de11f15063b98bc7b518c0758a",
+        "display_value": "Helena Brouwer"
+      },
+      "active": "false",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U06"
+    },
+    {
+      "sys_id": "984f484a5e5f5eb6bd0ae57717324c51",
+      "user_name": "lotte.vos",
+      "first_name": "Lotte",
+      "last_name": "Vos",
+      "name": "Lotte Vos",
+      "email": "lotte.vos@example.com",
+      "phone": "+31 20 555 0013",
+      "department": {
+        "value": "c4d64994a12757568a6a4253d89b0c69",
+        "display_value": "Marketing"
+      },
+      "title": "Marketing Coordinator",
+      "location": {
+        "value": "fc89584bfc3a58fd9ce9e17fa3803969",
+        "display_value": "Remote"
+      },
+      "u_grade": "C2",
+      "manager": {
+        "value": "ba6edbceab4e52c8be3e09bd4123c581",
+        "display_value": "Sophie Laurent"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U07"
+    },
+    {
+      "sys_id": "4914bd87384556709fc45f85f1c9f592",
+      "user_name": "milan.peters",
+      "first_name": "Milan",
+      "last_name": "Peters",
+      "name": "Milan Peters",
+      "email": "milan.peters@example.com",
+      "phone": "+31 20 555 0014",
+      "department": {
+        "value": "2841fef1613357a1819e1cec43307a72",
+        "display_value": "Engineering"
+      },
+      "title": "Data Engineer",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C3",
+      "manager": {
+        "value": "bd2fe5de11f15063b98bc7b518c0758a",
+        "display_value": "Helena Brouwer"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U08"
+    },
+    {
+      "sys_id": "57bf4d8d31c954b58fc907f9e167ca82",
+      "user_name": "sara.hendriks",
+      "first_name": "Sara",
+      "last_name": "Hendriks",
+      "name": "Sara Hendriks",
+      "email": "sara.hendriks@example.com",
+      "phone": "+31 20 555 0015",
+      "department": {
+        "value": "57e2439a9ff85781a81badb2b42a7320",
+        "display_value": "Finance"
+      },
+      "title": "Accountant",
+      "location": {
+        "value": "ac9d55634a24553d95ed5581c39b969c",
+        "display_value": "Amsterdam"
+      },
+      "u_grade": "C3",
+      "manager": {
+        "value": "a442167bf7945da7a013326f30af5aec",
+        "display_value": "Ravi Menon"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U09"
+    },
+    {
+      "sys_id": "9ae504edfd255c78b94cd60796b455d3",
+      "user_name": "jesse.dekker",
+      "first_name": "Jesse",
+      "last_name": "Dekker",
+      "name": "Jesse Dekker",
+      "email": "jesse.dekker@example.com",
+      "phone": "+31 20 555 0016",
+      "department": {
+        "value": "dd4670a610ed52cb969e6dab48c657b7",
+        "display_value": "IT"
+      },
+      "title": "Systems Administrator",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C4",
+      "manager": {
+        "value": "053a0fc53a0b52c6883c6fb4a899c493",
+        "display_value": "Daan Visser"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U10"
+    },
+    {
+      "sys_id": "647d954bf711540bbcc5c99e55f9de7d",
+      "user_name": "nina.koster",
+      "first_name": "Nina",
+      "last_name": "Koster",
+      "name": "Nina Koster",
+      "email": "nina.koster@example.com",
+      "phone": "+31 20 555 0017",
+      "department": {
+        "value": "5f59c93cb5285f5ca919d2952de89a45",
+        "display_value": "HR"
+      },
+      "title": "HR Advisor",
+      "location": {
+        "value": "cd15c3ee0ee75afd849b5fbe52908741",
+        "display_value": "Den Haag"
+      },
+      "u_grade": "C3",
+      "manager": {
+        "value": "1b926c93fbb35277a78643f68864586e",
+        "display_value": "Lucas Meijer"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U11"
+    },
+    {
+      "sys_id": "9d3cce2083e35db4841ffb17a6a08fb4",
+      "user_name": "bram.willems",
+      "first_name": "Bram",
+      "last_name": "Willems",
+      "name": "Bram Willems",
+      "email": "bram.willems@example.com",
+      "phone": "+31 20 555 0018",
+      "department": {
+        "value": "dd4670a610ed52cb969e6dab48c657b7",
+        "display_value": "IT"
+      },
+      "title": "Contractor - Network Engineer",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C3",
+      "manager": {
+        "value": "053a0fc53a0b52c6883c6fb4a899c493",
+        "display_value": "Daan Visser"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U12"
+    },
+    {
+      "sys_id": "e2b103d614025c78bc2f65994e539b3d",
+      "user_name": "yara.bos",
+      "first_name": "Yara",
+      "last_name": "Bos",
+      "name": "Yara Bos",
+      "email": "yara.bos@example.com",
+      "phone": "+31 20 555 0019",
+      "department": {
+        "value": "dd4670a610ed52cb969e6dab48c657b7",
+        "display_value": "IT"
+      },
+      "title": "Platform Engineer",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C4",
+      "manager": {
+        "value": "053a0fc53a0b52c6883c6fb4a899c493",
+        "display_value": "Daan Visser"
+      },
+      "active": "true",
+      "u_app_roles": "admin",
+      "u_synthetic": "true",
+      "u_key": "U13"
+    },
+    {
+      "sys_id": "30fe8fdb0e9f508bb9163027214c499f",
+      "user_name": "zoe.kramer",
+      "first_name": "Zoe",
+      "last_name": "Kramer",
+      "name": "Zoe Kramer",
+      "email": "zoe.kramer@example.com",
+      "phone": "+31 20 555 0020",
+      "department": {
+        "value": "2841fef1613357a1819e1cec43307a72",
+        "display_value": "Engineering"
+      },
+      "title": "Frontend Developer",
+      "location": {
+        "value": "fc89584bfc3a58fd9ce9e17fa3803969",
+        "display_value": "Remote"
+      },
+      "u_grade": "C3",
+      "manager": {
+        "value": "bd2fe5de11f15063b98bc7b518c0758a",
+        "display_value": "Helena Brouwer"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U14"
+    },
+    {
+      "sys_id": "cf1368a1c9345671abda9704336734fb",
+      "user_name": "thijs.prins",
+      "first_name": "Thijs",
+      "last_name": "Prins",
+      "name": "Thijs Prins",
+      "email": "thijs.prins@example.com",
+      "phone": "+31 20 555 0021",
+      "department": {
+        "value": "dd4670a610ed52cb969e6dab48c657b7",
+        "display_value": "IT"
+      },
+      "title": "IT Support Specialist",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C2",
+      "manager": {
+        "value": "053a0fc53a0b52c6883c6fb4a899c493",
+        "display_value": "Daan Visser"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U15"
+    },
+    {
+      "sys_id": "c1c17cefda5c5412943111c3d28d89b9",
+      "user_name": "fleur.hoekstra",
+      "first_name": "Fleur",
+      "last_name": "Hoekstra",
+      "name": "Fleur Hoekstra",
+      "email": "fleur.hoekstra@example.com",
+      "phone": "+31 20 555 0022",
+      "department": {
+        "value": "5db42b582d7e55e2ae8a20f8aac1e917",
+        "display_value": "Operations"
+      },
+      "title": "Logistics Planner",
+      "location": {
+        "value": "cb2c3c620743524c8688796be81a64c4",
+        "display_value": "Rotterdam"
+      },
+      "u_grade": "C2",
+      "manager": {
+        "value": "a81705d1006357068bc8ff0e528dc611",
+        "display_value": "Amira Haddad"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U16"
+    },
+    {
+      "sys_id": "3af52cbf628c50a28f94785adbdde80c",
+      "user_name": "ahmed.elamrani",
+      "first_name": "Ahmed",
+      "last_name": "El Amrani",
+      "name": "Ahmed El Amrani",
+      "email": "ahmed.elamrani@example.com",
+      "phone": "+31 20 555 0023",
+      "department": {
+        "value": "57e2439a9ff85781a81badb2b42a7320",
+        "display_value": "Finance"
+      },
+      "title": "Controller",
+      "location": {
+        "value": "ac9d55634a24553d95ed5581c39b969c",
+        "display_value": "Amsterdam"
+      },
+      "u_grade": "C5",
+      "manager": {
+        "value": "a442167bf7945da7a013326f30af5aec",
+        "display_value": "Ravi Menon"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U17"
+    },
+    {
+      "sys_id": "0c22619390845c43842b3537fe0b3836",
+      "user_name": "priya.raman",
+      "first_name": "Priya",
+      "last_name": "Raman",
+      "name": "Priya Raman",
+      "email": "priya.raman@example.com",
+      "phone": "+31 20 555 0024",
+      "department": {
+        "value": "2841fef1613357a1819e1cec43307a72",
+        "display_value": "Engineering"
+      },
+      "title": "Machine Learning Engineer",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C4",
+      "manager": {
+        "value": "bd2fe5de11f15063b98bc7b518c0758a",
+        "display_value": "Helena Brouwer"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U18"
+    },
+    {
+      "sys_id": "76b617c03903558a9d22c3bfbbaa6542",
+      "user_name": "lars.bosman",
+      "first_name": "Lars",
+      "last_name": "Bosman",
+      "name": "Lars Bosman",
+      "email": "lars.bosman@example.com",
+      "phone": "+31 20 555 0025",
+      "department": {
+        "value": "6269f099124a5f148674ba508edb2fe2",
+        "display_value": "Sales"
+      },
+      "title": "Account Manager",
+      "location": {
+        "value": "fc89584bfc3a58fd9ce9e17fa3803969",
+        "display_value": "Remote"
+      },
+      "u_grade": "C3",
+      "manager": {
+        "value": "ba6edbceab4e52c8be3e09bd4123c581",
+        "display_value": "Sophie Laurent"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U19"
+    },
+    {
+      "sys_id": "8e35aa2da44657b1aea88b2726f34285",
+      "user_name": "eva.smits",
+      "first_name": "Eva",
+      "last_name": "Smits",
+      "name": "Eva Smits",
+      "email": "eva.smits@example.com",
+      "phone": "+31 20 555 0026",
+      "department": {
+        "value": "c4d64994a12757568a6a4253d89b0c69",
+        "display_value": "Marketing"
+      },
+      "title": "Content Specialist",
+      "location": {
+        "value": "ac9d55634a24553d95ed5581c39b969c",
+        "display_value": "Amsterdam"
+      },
+      "u_grade": "C2",
+      "manager": {
+        "value": "ba6edbceab4e52c8be3e09bd4123c581",
+        "display_value": "Sophie Laurent"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U20"
+    },
+    {
+      "sys_id": "34e7b63aa7b559fc9ba94dcefd4d96cf",
+      "user_name": "ruben.kok",
+      "first_name": "Ruben",
+      "last_name": "Kok",
+      "name": "Ruben Kok",
+      "email": "ruben.kok@example.com",
+      "phone": "+31 20 555 0027",
+      "department": {
+        "value": "2841fef1613357a1819e1cec43307a72",
+        "display_value": "Engineering"
+      },
+      "title": "Senior Software Engineer",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C5",
+      "manager": {
+        "value": "bd2fe5de11f15063b98bc7b518c0758a",
+        "display_value": "Helena Brouwer"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U21"
+    },
+    {
+      "sys_id": "73d53164bbce56d4b81852f894beec28",
+      "user_name": "mila.verbeek",
+      "first_name": "Mila",
+      "last_name": "Verbeek",
+      "name": "Mila Verbeek",
+      "email": "mila.verbeek@example.com",
+      "phone": "+31 20 555 0028",
+      "department": {
+        "value": "5f59c93cb5285f5ca919d2952de89a45",
+        "display_value": "HR"
+      },
+      "title": "Recruiter",
+      "location": {
+        "value": "cd15c3ee0ee75afd849b5fbe52908741",
+        "display_value": "Den Haag"
+      },
+      "u_grade": "C2",
+      "manager": {
+        "value": "1b926c93fbb35277a78643f68864586e",
+        "display_value": "Lucas Meijer"
+      },
+      "active": "false",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U22"
+    },
+    {
+      "sys_id": "8ef0ae3fafef5da68bd9b070aa506beb",
+      "user_name": "daniel.ortega",
+      "first_name": "Daniel",
+      "last_name": "Ortega",
+      "name": "Daniel Ortega",
+      "email": "daniel.ortega@example.com",
+      "phone": "+31 20 555 0029",
+      "department": {
+        "value": "5db42b582d7e55e2ae8a20f8aac1e917",
+        "display_value": "Operations"
+      },
+      "title": "Warehouse Lead",
+      "location": {
+        "value": "cb2c3c620743524c8688796be81a64c4",
+        "display_value": "Rotterdam"
+      },
+      "u_grade": "C3",
+      "manager": {
+        "value": "a81705d1006357068bc8ff0e528dc611",
+        "display_value": "Amira Haddad"
+      },
+      "active": "false",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U23"
+    },
+    {
+      "sys_id": "e0a4b49740275d0e952976ded01cbda5",
+      "user_name": "ines.moreau",
+      "first_name": "Ines",
+      "last_name": "Moreau",
+      "name": "Ines Moreau",
+      "email": "ines.moreau@example.com",
+      "phone": "+31 20 555 0030",
+      "department": {
+        "value": "dd4670a610ed52cb969e6dab48c657b7",
+        "display_value": "IT"
+      },
+      "title": "Service Desk Agent",
+      "location": {
+        "value": "45f761e484de57f79b074617f585b267",
+        "display_value": "Eindhoven"
+      },
+      "u_grade": "C1",
+      "manager": {
+        "value": "053a0fc53a0b52c6883c6fb4a899c493",
+        "display_value": "Daan Visser"
+      },
+      "active": "true",
+      "u_app_roles": "",
+      "u_synthetic": "true",
+      "u_key": "U24"
+    }
+  ]
+}
