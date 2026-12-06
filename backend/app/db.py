@@ -118,11 +118,22 @@ class SqlIdempotencyStore:
                 return s.scalar(select(IdempotencyKey.correlation_id).where(IdempotencyKey.key == key))
 
 
+def attach_request_number(session_id: str, catalog_item: str, number: str) -> None:
+    """After a RITM is created, link the session's earlier LLM calls for that item to it (R11)."""
+    from sqlalchemy import update
+    with SessionLocal() as s:
+        s.execute(update(UsageLog)
+                  .where(UsageLog.session_id == session_id, UsageLog.catalog_item == catalog_item,
+                         UsageLog.request_number.is_(None))
+                  .values(request_number=number))
+        s.commit()
+
+
 def get_session():
     """FastAPI dependency: def endpoint(db: Session = Depends(get_session))"""
     with SessionLocal() as s:
         yield s
 
 
-__all__ = ["Session", "get_session", "init_db", "usage_sink", "SqlIdempotencyStore",
+__all__ = ["Session", "get_session", "init_db", "usage_sink", "SqlIdempotencyStore", "attach_request_number",
            "UsageLog", "IdempotencyKey", "DecisionRecord", "AlertRule"]

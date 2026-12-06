@@ -111,3 +111,43 @@ class FakeLLM:
             self.usage.log(ctx=ctx, stage=stage, model=self.model, prompt_tokens=len(system + user) // 4,
                            completion_tokens=len(content) // 4, latency_ms=1)
         return parse_json_as(schema, content)
+
+
+class DemoLLM:
+    """Keyword-based stand-in used when LLM_MODEL=fake: lets you click through the whole
+    app without Ollama (UI work, battery, demos). NOT used in production or evals."""
+
+    model = "demo-rules"
+
+    def __init__(self, usage: UsageLogger | None = None):
+        self.usage = usage
+
+    def complete_json(self, system: str, user: str, schema: type[T], *,
+                      stage: str, ctx: CallContext | None) -> T:
+        import re
+        text = user.lower()
+        if stage == "intent":
+            if re.search(r"\b(status|where|pending|approved yet|waiting|open requests|happened)\b", text):
+                data = {"intent": "CHECK_STATUS", "confidence": 0.9}
+            elif re.search(r"\b(cancel|withdraw|remove|never mind|stop my)\b", text):
+                data = {"intent": "CANCEL_REQUEST", "confidence": 0.9}
+            elif re.search(r"\b(allowed|eligible|policy|how often|do i need approval|what grade|can contractors)\b", text):
+                data = {"intent": "POLICY_QUESTION", "confidence": 0.9}
+            elif re.search(r"\b(need|want|request|order|get|give me|like)\b", text):
+                data = {"intent": "REQUEST_ITEM", "confidence": 0.9}
+            elif re.search(r"\b(hi|hello|help|thanks|what can you do)\b", text):
+                data = {"intent": "GREETING_HELP", "confidence": 0.95}
+            else:
+                data = {"intent": "OUT_OF_SCOPE", "confidence": 0.8}
+        elif stage == "eligibility":
+            refs = re.findall(r"\[(POL-[A-Z]+-\d{3} v\d+ s\d+)\]", user)
+            data = {"decision": "ELIGIBLE", "confidence": 0.9, "reasons": ["Demo mode: policy rules decide."],
+                    "citations": refs[:2]}
+        else:  # policy answer
+            refs = re.findall(r"\[(POL-[A-Z]+-\d{3} v\d+ s\d+)\][^:]*:\s*([^\[]+)", user)
+            answer = refs[0][1].strip() if refs else "I could not find that in the policies."
+            data = {"answer": answer, "citations": [r[0] for r in refs[:1]]}
+        if self.usage:
+            self.usage.log(ctx=ctx, stage=stage, model=self.model, prompt_tokens=len(system + user) // 4,
+                           completion_tokens=40, latency_ms=1)
+        return schema.model_validate(data)

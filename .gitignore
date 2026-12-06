@@ -8,3 +8,6 @@ __pycache__/
 app.db
 *.db
 .DS_Store
+HANDOFF.md
+Modelfile
+PLANE_PLAN.md

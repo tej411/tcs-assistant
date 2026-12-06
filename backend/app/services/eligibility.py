@@ -126,7 +126,9 @@ def evaluate(*, user: User, item: CatalogItem, variables: dict[str, str], ritms:
 
     # 5. Code verifies: machine-checkable policy rules
     rc = check_policy_rules(rules, user, item, variables)
-    citations = list(rc.citations) + [c for c in llm_citations if c not in rc.citations]
+    # Audit trail cites the sections that decided (the rules); the LLM's own citations are only
+    # used as a check below. If no rule matched, show what the LLM cited.
+    citations = list(rc.citations) or llm_citations
     reasons = rc.reasons or ["No machine-checkable policy rule covers this request."]
 
     if rc.decision is None:

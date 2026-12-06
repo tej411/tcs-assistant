@@ -58,3 +58,36 @@ def item(sn):
 @pytest.fixture(scope="session")
 def rules():
     return load_rules(DATA / "policies" / "rules.json", load_policies(DATA / "policies"))
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch, index, rules):
+    """TestClient with: temp SQLite DB (seeded), fresh mock ServiceNow, DemoLLM, hash embedder,
+    rate limiting off. Returns (client, sn)."""
+    from fastapi.testclient import TestClient
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+
+    from app import db
+    from app.deps import get_chat_deps, get_servicenow
+    from app.main import app, limiter
+    from app.services.chat import SESSIONS, ChatDeps
+    from app.services.llm import DemoLLM
+    from app.services.usage import PriceTable, UsageLogger
+
+    engine = create_engine(f"sqlite:///{tmp_path / 'test.db'}", connect_args={"check_same_thread": False})
+    monkeypatch.setattr(db, "engine", engine)
+    monkeypatch.setattr(db, "SessionLocal", sessionmaker(engine, expire_on_commit=False))
+    db.init_db()
+
+    sn = MockServiceNow(DATA)
+    usage = UsageLogger(PriceTable.from_json(DATA / "usage" / "price_table.json"), db.usage_sink)
+    deps = ChatDeps(sn=sn, llm=DemoLLM(usage), index=index, rules=rules)
+    app.dependency_overrides[get_servicenow] = lambda: sn
+    app.dependency_overrides[get_chat_deps] = lambda: deps
+    limiter.enabled = False
+    SESSIONS.clear()
+    yield TestClient(app), sn, deps
+    app.dependency_overrides.clear()
+    limiter.enabled = True
+    SESSIONS.clear()

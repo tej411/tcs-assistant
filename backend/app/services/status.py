@@ -33,9 +33,12 @@ class RequestStatus(BaseModel):
     pending_hours: float | None = None
     ai_decision: str = ""
     ai_policy_ref: str = ""
+    ai_reason: str = ""                      # filled from our decision audit table (DecisionRecord)
 
 
 def _human(hours: float) -> str:
+    if hours < 1:
+        return "less than an hour"
     return f"{hours / 24:.1f} days" if hours >= 24 else f"{hours:.0f} hours"
 
 

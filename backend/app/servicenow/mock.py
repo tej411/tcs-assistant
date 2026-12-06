@@ -81,6 +81,11 @@ class MockServiceNow(ServiceNowAdapter):
         rec = next((u for u in self.tables["sys_user"] if u.get("u_key") == key), None)
         return mapping.to_user(rec) if rec else None
 
+    def list_demo_users(self) -> list[User]:
+        """Demo login screen: active synthetic users."""
+        users = [mapping.to_user(r) for r in self.tables["sys_user"] if r.get("u_synthetic") == "true"]
+        return sorted((u for u in users if u.active), key=lambda u: u.key)
+
     def list_catalog_items(self) -> list[CatalogItem]:
         self._call()
         return [mapping.to_item(r) for r in self.tables["sc_cat_item"] if r.get("active") == "true"]
