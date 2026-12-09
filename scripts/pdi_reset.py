@@ -25,6 +25,7 @@ STEPS = [
     ("item_option_new", "cat_item.u_synthetic=true"),
     ("sc_cat_item", "u_synthetic=true"),
     ("sc_category", "u_synthetic=true"),
+    ("sys_user_grmember", "group.u_synthetic=true"),
     ("sys_user", "u_synthetic=true"),
     ("sys_user_group", "u_synthetic=true"),
     ("cmn_location", "u_synthetic=true"),

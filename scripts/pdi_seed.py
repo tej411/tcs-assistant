@@ -71,11 +71,18 @@ class Client:
         if self.dry:
             print(f"  [dry-run] upsert {table}: {label}")
             return
-        q = f"{key}={record[key]}" if key != "sys_id" else f"sys_id={record['sys_id']}"
-        if table == "sys_dictionary":
+        if table == "sys_dictionary":                    # fields are identified by table + column name
             q = f"name={record['name']}^element={record['element']}"
-        found = self.http.get(f"/api/now/table/{table}", params={"sysparm_query": q, "sysparm_fields": "sys_id",
-                                                                  "sysparm_limit": 1}).json().get("result", [])
+        else:
+            q = f"{key}={record[key]}"
+        resp = self.http.get(f"/api/now/table/{table}", params={"sysparm_query": q, "sysparm_fields": "sys_id",
+                                                                 "sysparm_limit": 1})
+        if resp.status_code == 401:
+            sys.exit("401 Unauthorized: check PDI_ADMIN_USER / PDI_ADMIN_PASSWORD in .env")
+        if resp.status_code >= 400:
+            print(f"  ! {table} {label}: lookup failed HTTP {resp.status_code} {resp.text[:200]}")
+            return
+        found = resp.json().get("result", [])
         if found:
             r = self.http.patch(f"/api/now/table/{table}/{found[0]['sys_id']}", json=record)
         else:
@@ -163,6 +170,9 @@ def main() -> None:
     for a in load("sysapproval_approver"):
         c.upsert("sysapproval_approver", {"sys_id": a["sys_id"], "sysapproval": v(a["sysapproval"]),
                                           "approver": v(a["approver"]), "state": a["state"], "u_synthetic": "true"})
+    # sc_task has a business rule: the assignee must be a member of the assignment group
+    for grp_id, user_id in sorted({(v(t["assignment_group"]), v(t["assigned_to"])) for t in tasks if v(t["assigned_to"])}):
+        c.upsert("sys_user_grmember", {"sys_id": _derived_id(grp_id, user_id), "group": grp_id, "user": user_id})
     for t in tasks:
         c.upsert("sc_task", {"sys_id": t["sys_id"], "number": t["number"], "request_item": v(t["request_item"]),
                              "assignment_group": v(t["assignment_group"]), "assigned_to": v(t["assigned_to"]),
