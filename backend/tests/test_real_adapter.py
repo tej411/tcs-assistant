@@ -101,3 +101,31 @@ def test_order_now_stamps_correlation_id():
 def test_requires_https():
     with pytest.raises(ValueError):
         RealServiceNow("http://insecure", username="a", password="b")
+
+
+def test_catalog_variables_via_service_catalog_api():
+    item_id = "d" * 32
+
+    def handler(req):
+        if req.url.path == "/oauth_token.do":
+            return httpx.Response(200, json={"access_token": "tok", "expires_in": 1800})
+        if req.url.path == "/api/now/table/sc_cat_item":
+            return httpx.Response(200, json={"result": [{
+                "sys_id": wrap(item_id), "name": wrap("Second Monitor"), "short_description": wrap("x"),
+                "category": {"value": "e" * 32, "display_value": "Hardware"}, "u_policy_category": wrap("hardware"),
+                "u_refresh_months": wrap("36"), "u_keywords": wrap("monitor"), "u_duplicate_variables": wrap("")}]})
+        if req.url.path == f"/api/sn_sc/servicecatalog/items/{item_id}":
+            return httpx.Response(200, json={"result": {"variables": [
+                {"name": "monitor_size", "label": "Which size?", "mandatory": True, "type": 5,
+                 "choices": [{"label": "-- None --", "value": ""}, {"label": "24 inch", "value": "24 inch"},
+                             {"label": "27 inch", "value": "27 inch"}]},
+                {"name": "business_justification", "label": "Why?", "mandatory": False, "type": 6}]}})
+        if "question_choice" in req.url.path or "item_option_new" in req.url.path:
+            return httpx.Response(403, json={"error": {"message": "Insufficient rights"}})
+        return httpx.Response(404)
+
+    items = adapter(handler).list_catalog_items()
+    assert len(items) == 1
+    size, why = items[0].variables
+    assert size.type == "choice" and size.choices == ["24 inch", "27 inch"] and size.mandatory
+    assert why.type == "string" and not why.mandatory

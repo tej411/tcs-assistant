@@ -38,10 +38,12 @@ def csv_list(field: Any) -> list[str]:
 
 
 def to_user(r: dict) -> User:
+    # Optional fields use .get(): field-level ACLs can hide them from a least-privilege
+    # integration user, and the app does not need them to decide anything.
     return User(
         sys_id=val(r["sys_id"]), key=val(r.get("u_key")), name=disp(r["name"]),
-        email=val(r["email"]), department=disp(r["department"]), title=val(r["title"]),
-        location=disp(r["location"]), grade=val(r["u_grade"]),
+        email=val(r.get("email")), department=disp(r.get("department")), title=val(r.get("title")),
+        location=disp(r.get("location")), grade=val(r["u_grade"]),
         manager_sys_id=val(r.get("manager")), manager_name=disp(r.get("manager")),
         active=val(r["active"]) == "true", roles=csv_list(r.get("u_app_roles")),
     )

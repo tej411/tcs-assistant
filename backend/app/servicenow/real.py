@@ -83,7 +83,13 @@ class RealServiceNow(ServiceNowAdapter):
         if r.status_code >= 500 or r.status_code == 429:
             raise ServiceNowUnavailable(f"{method} {path}: HTTP {r.status_code}")
         if r.status_code >= 400:
-            raise ServiceNowError(f"{method} {path}: HTTP {r.status_code}")
+            detail = ""
+            try:
+                err = r.json().get("error", {})
+                detail = f" ({err.get('message', '')}: {err.get('detail', '')})"[:300]
+            except ValueError:
+                pass
+            raise ServiceNowError(f"{method} {path}: HTTP {r.status_code}{detail}")
         return r.json() if r.content else {}
 
     @retry(retry=retry_if_exception_type(ServiceNowUnavailable), stop=stop_after_attempt(3),
@@ -132,6 +138,29 @@ class RealServiceNow(ServiceNowAdapter):
         return items
 
     def _variables(self, item_sys_id: str) -> list[Variable]:
+        """Questions + choices of a catalog item via the Service Catalog API (the API meant for apps
+        that order items): one call per item, no direct queries on item_option_new / question_choice,
+        which are locked down for non-catalog roles. Falls back to the Table API if needed."""
+        validate_sys_id(item_sys_id)
+        try:
+            res = self._get(f"/api/sn_sc/servicecatalog/items/{item_sys_id}", {}).get("result", {})
+            raw = res.get("variables") or []
+            if raw:
+                return [self._sc_variable(v) for v in raw if v.get("name")]
+        except ServiceNowError as e:
+            log.warning("Service Catalog API variables failed for %s (%s); trying Table API", item_sys_id, e)
+        return self._variables_table(item_sys_id)
+
+    @staticmethod
+    def _sc_variable(v: dict) -> Variable:
+        name = str(v.get("name"))
+        choices = [str(c.get("label") or c.get("value")) for c in (v.get("choices") or [])
+                   if (c.get("label") or c.get("value")) and str(c.get("value", "")) != ""]
+        return Variable(name=name, question=str(v.get("label") or v.get("question_text") or name),
+                        type="choice" if choices else "string", choices=choices,
+                        mandatory=str(v.get("mandatory")).lower() == "true", system=name.startswith("ai_"))
+
+    def _variables_table(self, item_sys_id: str) -> list[Variable]:
         rows = self._table("item_option_new", build_query(("cat_item", "=", validate_sys_id(item_sys_id)),
                                                           ("active", "=", "true")) + "^ORDERBYorder",
                            "sys_id,name,question_text,type,mandatory", 50)
@@ -148,8 +177,10 @@ class RealServiceNow(ServiceNowAdapter):
                                 mandatory=mapping.val(v["mandatory"]) == "true", system=name.startswith("ai_")))
         return out
 
+    AI_VARIABLES = ("ai_eligibility", "ai_confidence", "ai_policy_ref", "ai_decision_id")
+
     def _variable_names(self) -> list[str]:
-        return sorted({v.name for i in self.list_catalog_items() for v in i.variables})
+        return sorted({v.name for i in self.list_catalog_items() for v in i.variables} | set(self.AI_VARIABLES))
 
     # ---- Requests -----------------------------------------------------------------------------
     def _ritm_fields(self) -> str:
