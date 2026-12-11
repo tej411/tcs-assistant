@@ -134,6 +134,11 @@ class RealServiceNow(ServiceNowAdapter):
             r = dict(r)
             r["variables"] = [v.model_dump() for v in self._variables(mapping.val(r["sys_id"]))]
             items.append(mapping.to_item(r))
+        # The chat keeps the item key in its state: an empty or repeated key would silently swap items
+        keys = [i.key for i in items]
+        if not all(keys) or len(set(keys)) != len(keys):
+            raise ServiceNowError("Catalog items need a unique u_key (run scripts/pdi_seed.py): "
+                                  + ", ".join(f"{i.name}={i.key or '<empty>'}" for i in items))
         self._catalog_cache = (time.time(), items)
         return items
 

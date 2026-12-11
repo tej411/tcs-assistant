@@ -75,6 +75,12 @@ def main() -> None:
 
     check("read user profile (sys_user)", user)
     check("read sc_cat_item", table("sc_cat_item", "u_synthetic=true"))
+
+    def item_keys():
+        items = sn.list_catalog_items()           # raises if a key is empty or repeated
+        return (len(items) == 5, ", ".join(f"{i.key}={i.name}" for i in items))
+
+    check("catalog item keys (u_key)", item_keys)
     # Variables and choices come from the Service Catalog API, not the raw
     # item_option_new / question_choice tables, so the integration user needs no ACLs there.
     def sc_api():

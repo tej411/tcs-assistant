@@ -64,6 +64,9 @@ def list_my_requests(sn: ServiceNowAdapter, user: User, now: datetime) -> list[R
         if r.is_open and r.approval == "requested":
             pending = [a for a in sn.get_approvals(r.sys_id) if a.state == "requested"]
             if pending:
+                # ServiceNow sets the RITM stage to "request_approved" once the parent REQ is approved, even
+                # while the item itself still waits for its own approval; show what the user is waiting for.
+                s.stage = STAGE_LABELS["waiting_for_approval"]
                 s.pending_type = "approval"
                 s.pending_with = [a.approver_name for a in pending]
                 s.pending_since = min(a.created_at for a in pending)

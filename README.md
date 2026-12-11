@@ -52,7 +52,7 @@ pip install -r backend/requirements.txt
 cp .env.example .env                       # defaults: mock ServiceNow + local Ollama
 python scripts/generate_data.py            # synthetic data (dates relative to today)
 cd backend
-python -m pytest -q                        # 104 tests
+python -m pytest -q                        # 106 tests
 bandit -q -r app                           # security scan
 uvicorn app.main:app --reload              # http://localhost:8000/docs
 
@@ -130,7 +130,8 @@ Run: `cd backend && python -m app.eval_runner eligibility|intents` (needs Ollama
 | Code / command execution | No `eval`/`exec`/shell on user or LLM output; the LLM only returns data validated against a schema; backend actions are fixed endpoints | bandit |
 | Oversized input / abuse | 2,000-char limit (Pydantic, 422) + `maxLength` in the UI; rate limit 20/min **per user** | `test_oversized_message_rejected`, `test_rate_limit_per_user` |
 | Other users' data | Identity only from auth; status lookups search the caller's own RITMs; chat sessions keyed by (user, session) | T15 tests, `test_sessions_are_per_user` |
-| Secrets | `.env` only (git-ignored); least-privilege integration user + OAuth; admin creds only for setup scripts | `docs/PDI_SETUP.md` |
+| Secrets | `.env` only (git-ignored); least-privilege integration user (Machine identity, `itil` + one read-only custom role) over OAuth; admin creds only for setup scripts | `docs/PDI_SETUP.md`, `scripts/pdi_check_access.py` |
+| Forged AI decision | The flow re-checks eligibility, confidence and citation, and auto-approves only requests opened by the integration user; the app has no approve rights | `docs/PDI_SETUP.md` §5 |
 | CSV formula injection | Cells starting with `= + - @` are prefixed | `test_csv_formula_injection_neutralised` |
 
 ---
@@ -161,6 +162,27 @@ Run: `cd backend && python -m app.eval_runner eligibility|intents` (needs Ollama
 | T18 | Filter by user | `test_t18_filter_by_user` |
 | T19 | Non-admin → 403 | `test_t19_non_admin_gets_403_everywhere` |
 | T20 | Price change: new price for new calls, history unchanged | `test_t20_new_price_for_new_calls_history_unchanged`, `test_t20_price_effective_dates` |
+
+### Verified on a real ServiceNow PDI
+
+Run against a PDI with `SERVICENOW_MODE=real` (OAuth, integration user `svc.request.assistant`):
+
+| Test | Result in ServiceNow |
+|---|---|
+| T1 Emma (C4) orders a 27" monitor | RITM requested for Emma, opened by the integration user; flow approves it (no approval record); work note with decision, confidence and `POL-HW-001 v2 s2`; SCTASK for IT Hardware Fulfilment |
+| T2 Noah (C2) orders a 27" monitor | NOT_ELIGIBLE (`POL-HW-001 v2 s4`) → flow asks Noah's manager Sophie Laurent; no task until approved |
+| T13 Sara: "Where is my monitor request pending?" | RITM0010004, waiting for Ravi Menon for 1.6 days |
+| T14 Jesse: "Status of my laptop?" | RITM0010005, IT Hardware Fulfilment / Thijs Prins for 1.6 days |
+
+What the real instance taught us (all fixed, details in `docs/PDI_SETUP.md`):
+- **Silent data loss is the main risk.** ServiceNow ignored three things without an error: `sysparm_requested_for`
+  (caller lacked the "request for others" role, `glide.sc.req_for.roles`), values for hidden catalog variables
+  (the AI decision never reached the flow), and a missing `u_key` field (all items got the same key).
+  Each one is now either configured, checked at startup (`unique u_key`), or covered by `pdi_check_access.py`.
+- **The flow trusts the AI fields only on requests opened by the integration user.** The fields are hidden
+  on the form, but hiding is client-side; `opened_by` is set by ServiceNow and cannot be forged by a requester.
+- **Least privilege took work:** a Machine identity (basic-auth API is blocked for interactive users), `itil`
+  plus one custom role with five read ACLs, and the Service Catalog API instead of raw catalog tables.
 
 ---
 

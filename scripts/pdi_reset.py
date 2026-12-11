@@ -21,6 +21,8 @@ STEPS = [
     ("sysapproval_approver", "u_synthetic=true^ORsysapproval.ref_sc_req_item.requested_for.u_synthetic=true"),
     ("sc_req_item", "u_synthetic=true^ORrequested_for.u_synthetic=true"),
     ("sc_request", "u_synthetic=true^ORrequested_for.u_synthetic=true"),
+    ("catalog_ui_policy_action", "catalog_item.u_synthetic=true"),
+    ("catalog_ui_policy", "catalog_item.u_synthetic=true"),
     ("question_choice", "question.cat_item.u_synthetic=true"),
     ("item_option_new", "cat_item.u_synthetic=true"),
     ("sc_cat_item", "u_synthetic=true"),

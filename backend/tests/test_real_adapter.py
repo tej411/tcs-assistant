@@ -6,7 +6,7 @@ import pytest
 
 from app.servicenow.base import ServiceNowUnavailable
 from app.servicenow.query import InvalidQueryValue
-from app.servicenow.real import RealServiceNow
+from app.servicenow.real import RealServiceNow, ServiceNowError
 from tests.conftest import DATA
 
 USERS = json.loads((DATA / "servicenow" / "sys_user.json").read_text())["result"]
@@ -111,7 +111,8 @@ def test_catalog_variables_via_service_catalog_api():
             return httpx.Response(200, json={"access_token": "tok", "expires_in": 1800})
         if req.url.path == "/api/now/table/sc_cat_item":
             return httpx.Response(200, json={"result": [{
-                "sys_id": wrap(item_id), "name": wrap("Second Monitor"), "short_description": wrap("x"),
+                "sys_id": wrap(item_id), "u_key": wrap("monitor"), "name": wrap("Second Monitor"),
+                "short_description": wrap("x"),
                 "category": {"value": "e" * 32, "display_value": "Hardware"}, "u_policy_category": wrap("hardware"),
                 "u_refresh_months": wrap("36"), "u_keywords": wrap("monitor"), "u_duplicate_variables": wrap("")}]})
         if req.url.path == f"/api/sn_sc/servicecatalog/items/{item_id}":
@@ -129,3 +130,23 @@ def test_catalog_variables_via_service_catalog_api():
     size, why = items[0].variables
     assert size.type == "choice" and size.choices == ["24 inch", "27 inch"] and size.mandatory
     assert why.type == "string" and not why.mandatory
+
+
+def test_catalog_items_without_key_are_refused():
+    """Found on the PDI: items without u_key all got key "" and the chat swapped monitor for laptop."""
+    def handler(req):
+        if req.url.path == "/oauth_token.do":
+            return httpx.Response(200, json={"access_token": "tok", "expires_in": 1800})
+        if req.url.path == "/api/now/table/sc_cat_item":
+            return httpx.Response(200, json={"result": [
+                {"sys_id": wrap(c * 32), "name": wrap(n), "short_description": wrap("x"),
+                 "category": {"value": "e" * 32, "display_value": "Hardware"}, "u_policy_category": wrap("hardware"),
+                 "u_refresh_months": wrap("36"), "u_keywords": wrap(n.lower()), "u_duplicate_variables": wrap("")}
+                for c, n in (("a", "Second Monitor"), ("b", "Standard Laptop"))]})
+        if req.url.path.startswith("/api/sn_sc/servicecatalog/items/"):
+            return httpx.Response(200, json={"result": {"variables": [
+                {"name": "business_justification", "label": "Why?", "mandatory": False, "type": 6}]}})
+        return httpx.Response(404)
+
+    with pytest.raises(ServiceNowError, match="unique u_key"):
+        adapter(handler).list_catalog_items()

@@ -9,7 +9,7 @@ Needs ADMIN credentials (only for setup; the app itself uses the least-privilege
 (put them in .env or export them; never commit them)
 
 What it creates (all tagged u_synthetic=true, same sys_ids as data/servicenow/*.json):
-  1. Custom fields: sys_user.u_grade/u_app_roles/u_key/u_synthetic, sc_cat_item.u_policy_category/
+  1. Custom fields: sys_user.u_grade/u_app_roles/u_key/u_synthetic, sc_cat_item.u_key/u_policy_category/
      u_refresh_months/u_keywords/u_duplicate_variables/u_synthetic, u_synthetic on the request tables
   2. Departments, locations, assignment groups, catalog categories
   3. 30 users, 5 catalog items with variables (+ choices) incl. the four ai_* variables
@@ -36,6 +36,7 @@ CUSTOM_FIELDS = [
     ("sys_user", "u_grade", "Grade", "string", 10),
     ("sys_user", "u_app_roles", "App roles (demo)", "string", 100),
     ("sys_user", "u_key", "Demo key", "string", 10),
+    ("sc_cat_item", "u_key", "Item key", "string", 40),
     ("sc_cat_item", "u_policy_category", "Policy category", "string", 40),
     ("sc_cat_item", "u_refresh_months", "Refresh months", "integer", 0),
     ("sc_cat_item", "u_keywords", "Keywords", "string", 400),
@@ -140,7 +141,8 @@ def main() -> None:
     print("4/5 catalog items + variables")
     for it in items:
         c.upsert("sc_cat_item", {
-            "sys_id": it["sys_id"], "name": it["name"], "short_description": it["short_description"],
+            "sys_id": it["sys_id"], "u_key": it["u_key"], "name": it["name"],
+            "short_description": it["short_description"],
             "category": v(it["category"]), "sc_catalogs": SERVICE_CATALOG, "active": "true",
             "u_policy_category": it["u_policy_category"], "u_refresh_months": it["u_refresh_months"],
             "u_keywords": it["u_keywords"], "u_duplicate_variables": it["u_duplicate_variables"],
@@ -151,11 +153,28 @@ def main() -> None:
                 "sys_id": var_id, "cat_item": it["sys_id"], "name": var["name"], "question_text": var["question"],
                 "type": VAR_TYPE.get(var["type"], "6"), "mandatory": str(var.get("mandatory", False)).lower(),
                 "order": str(order * 100), "active": "true",
-                # ai_* variables are set by the app, so hide them from the portal form
-                "visible_standalone": "false" if var.get("system") else "true"})
+                # Must stay "visible standalone": the catalog engine drops values of variables that are
+                # not, so ai_* values sent by the app were lost. They are hidden by the UI policy below.
+                "visible_standalone": "true"})
             for corder, choice in enumerate(var.get("choices", []), start=1):
                 c.upsert("question_choice", {"sys_id": _derived_id(var_id, choice), "question": var_id,
                                              "text": choice, "value": choice, "order": str(corder * 100)})
+
+        # Hide the ai_* variables on the order form (portal / catalog). They stay visible on the RITM for
+        # fulfillers. A requester could still un-hide them in the browser, so the flow only trusts them
+        # when the request was opened by the integration user (see docs/PDI_SETUP.md).
+        policy_id = _derived_id(it["sys_id"], "hide_ai_variables")
+        c.upsert("catalog_ui_policy", {
+            "sys_id": policy_id, "catalog_item": it["sys_id"], "short_description": "Hide AI decision variables",
+            "active": "true", "on_load": "true", "reverse_if_false": "true", "applies_catalog": "true",
+            "applies_req_item": "false", "applies_sc_task": "false"})
+        for var in it["variables"]:
+            if var.get("system"):
+                var_id = _derived_id(it["sys_id"], var["name"])
+                c.upsert("catalog_ui_policy_action", {
+                    "sys_id": _derived_id(policy_id, var["name"]), "ui_policy": policy_id,
+                    "catalog_item": it["sys_id"], "catalog_variable": f"IO:{var_id}",
+                    "visible": "false", "mandatory": "ignore", "disabled": "ignore"})
 
     print("5/5 historical requests, RITMs, approvals, tasks")
     for r in load("sc_request"):
